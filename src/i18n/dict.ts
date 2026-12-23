@@ -173,6 +173,26 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Sozlamalar|Настройки
+Tahlil|Аналитика
+Viloyat|Область
+Tuman|Район
+Viloyatni tanlang|Выберите область
+Tuman yoki shaharni tanlang|Выберите район или город
+Xizmat turlari (bir nechtasini tanlash mumkin)|Виды услуг (можно несколько)
+Go‘zallik saloni|Салон красоты
+Sartaroshxona|Барбершоп
+Stomatologiya|Стоматология
+Tibbiyot markazi|Медицинский центр
+Avtoservis|Автосервис
+Avtotuning|Автотюнинг
+Avtoyuvish|Автомойка
+Ta’mirlash xizmati|Ремонт
+Massaj va SPA|Массаж и СПА
+Sport va fitnes|Спорт и фитнес
+Hudud va xizmat turi|Регион и вид услуг
+Mijozlar botda sizni shu ma’lumot bo‘yicha topadi.|По этим данным клиенты найдут вас в боте.
+Nom, hudud va kamida bitta xizmat turini kiriting.|Укажите название, регион и вид услуг.
 Telegram xabarlari|Уведомления Telegram
 Botga /start yuboring, keyin @userinfobot bergan ID raqamingizni kiriting. Faqat biznes egasi ulay oladi.|Отправьте боту /start, затем введите ID от @userinfobot. Подключить может только владелец.
 Ulash|Подключить

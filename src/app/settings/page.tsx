@@ -1,3 +1,5 @@
+import { ProfileFields } from "@/lib/profile";
+import { readProfile } from "@/lib/read-profile";
 import { T, Input } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import Link from "next/link";
@@ -26,11 +28,19 @@ async function connect(f: FormData) {
   redirect(`/settings?xabar=${encodeURIComponent(error ? "Saqlab bo‘lmadi." : "Saqlandi.")}`);
 }
 
+async function saveProfile(f: FormData) {
+  "use server";
+  const { supabase, org } = await current();
+  const profile = readProfile(f);
+  const { data } = profile ? await supabase.from("organizations").update(profile).eq("id", org).select("id") : { data: null };
+  redirect(`/settings?xabar=${encodeURIComponent(data?.length ? "Saqlandi." : "Saqlab bo‘lmadi.")}`);
+}
+
 export default async function Page({ searchParams }: { searchParams: Promise<{ xabar?: string }> }) {
   const { xabar } = await searchParams;
   const { supabase, org } = await current();
   const [biz, hours] = await Promise.all([
-    supabase.from("organizations").select("slug").eq("id", org).single(),
+    supabase.from("organizations").select("slug,region,district,categories").eq("id", org).single(),
     supabase.from("working_hours").select("weekday,opens,closes").eq("organization_id", org).is("member_id", null),
   ]);
   if (biz.error || hours.error) throw new Error("Sozlamalarni yuklab bo‘lmadi");
@@ -43,6 +53,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
         <Input name={`o${i}`} type="time" aria-label={`${d}, ochilish`} defaultValue={h?.opens.slice(0, 5)} />
         <Input name={`c${i}`} type="time" aria-label={`${d}, yopilish`} defaultValue={h?.closes.slice(0, 5)} /></div>;
     })}<Submit><T>Saqlash</T></Submit></form>
+    <h2><T>Hudud va xizmat turi</T></h2>
+    <p><T>Mijozlar botda sizni shu ma’lumot bo‘yicha topadi.</T></p>
+    <form action={saveProfile} className="space-y-2"><ProfileFields region={biz.data.region ?? ""} district={biz.data.district ?? ""} chosen={biz.data.categories} /><Submit><T>Saqlash</T></Submit></form>
+    <p>Telegram: <a href={`https://t.me/biznesflowbot?start=${biz.data.slug}`}>t.me/biznesflowbot?start={biz.data.slug}</a></p>
     <h2><T>Telegram xabarlari</T></h2>
     <p><T>Botga /start yuboring, keyin @userinfobot bergan ID raqamingizni kiriting. Faqat biznes egasi ulay oladi.</T></p>
     <form action={connect} className="space-y-2"><Input name="chat" inputMode="numeric" placeholder="Telegram ID" aria-label="Telegram ID" required /><Submit><T>Ulash</T></Submit></form>

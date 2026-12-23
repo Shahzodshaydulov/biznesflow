@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { z } from "zod";
 import { db } from "@/lib/supabase";
+import { readProfile } from "@/lib/read-profile";
 
 const creds = z.object({ email: z.email(), password: z.string().min(8) });
 const fail = (path: string, msg: string): never => redirect(`${path}?xabar=${encodeURIComponent(msg)}`);
@@ -29,11 +30,15 @@ export async function login(f: FormData) {
 }
 
 export async function createOrg(f: FormData) {
-  const v = z.object({ name: z.string().trim().min(2), slug: z.string().regex(/^[a-z0-9-]{3,50}$/), owner: z.string().trim().min(2) })
-    .safeParse(Object.fromEntries(f));
-  if (!v.success) return fail("/onboarding", "Manzil faqat kichik lotin harflari, raqam va chiziqchadan iborat bo‘lsin.");
-  const { error } = await (await db()).rpc("create_organization", { p_name: v.data.name, p_slug: v.data.slug, p_owner: v.data.owner });
-  if (error) return fail("/onboarding", error.code === "23505" ? "Bu manzil band." : "Biznes yaratilmadi.");
+  const v = z.object({ name: z.string().trim().min(2), owner: z.string().trim().min(2) }).safeParse(Object.fromEntries(f));
+  const profile = readProfile(f);
+  if (!v.success || !profile) return fail("/onboarding", "Nom, hudud va kamida bitta xizmat turini kiriting.");
+  // Sahifa manzili avtomatik: nomdan + tasodifiy qo‘shimcha
+  const base = v.data.name.toLowerCase().replace(/[‘’ʻʼ'`]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "biznes";
+  const supabase = await db();
+  const { data: id, error } = await supabase.rpc("create_organization", { p_name: v.data.name, p_slug: `${base}-${crypto.randomUUID().slice(0, 5)}`, p_owner: v.data.owner });
+  if (error) return fail("/onboarding", "Biznes yaratilmadi.");
+  await supabase.from("organizations").update(profile).eq("id", id);
   redirect("/dashboard");
 }
 
