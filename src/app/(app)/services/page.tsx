@@ -3,7 +3,7 @@ import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
-import { save, remove } from "../crud";
+import { save, remove } from "@/app/crud";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ xabar?: string; edit?: string }> }) {
   const { xabar, edit } = await searchParams;

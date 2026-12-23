@@ -2,7 +2,7 @@ import { T, Input, Select, Option } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
-import { book, setStatus } from "../schedule";
+import { book, setStatus } from "@/app/schedule";
 
 const names = { pending: "Kutilmoqda", confirmed: "Tasdiqlangan", completed: "Bajarilgan", cancelled: "Bekor qilingan", no_show: "Kelmadi" };
 const next = { pending: [["confirmed", "Tasdiqlash"], ["cancelled", "Bekor qilish"]], confirmed: [["completed", "Bajarildi"], ["no_show", "Kelmadi"], ["cancelled", "Bekor qilish"]], completed: [], cancelled: [], no_show: [] } as const;
@@ -17,7 +17,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
   const { supabase, org } = await current();
   const [list, customers, staff, services] = await Promise.all([
     supabase.from("appointments").select("id,starts_at,ends_at,status,customers(full_name),organization_members(full_name)").eq("organization_id", org)
-      .gte("starts_at", start.toISOString()).lt("starts_at", new Date(start.getTime() + 86400000).toISOString()).order("starts_at"),
+      .gte("starts_at", new Date(start.getTime() - (p.date ? 0 : 7 * 86400000)).toISOString()).lt("starts_at", new Date(start.getTime() + (p.date ? 1 : 90) * 86400000).toISOString())
+      .in("status", p.date ? Object.keys(names) : ["pending", "confirmed"]).order("starts_at").limit(200),
     supabase.from("customers").select("id,name:full_name").eq("organization_id", org).order("full_name").limit(1000),
     supabase.from("organization_members").select("id,name:full_name").eq("organization_id", org).eq("active", true),
     supabase.from("services").select("id,name").eq("organization_id", org).eq("active", true),
@@ -33,13 +34,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       <Submit><T>Yozish</T></Submit>
     </form>
     <form className="flex gap-2"><Input name="date" type="date" aria-label="Kunni tanlash" defaultValue={date} /><Submit className="!w-auto"><T>Ko‘rsatish</T></Submit></form>
-    {!list.data.length && <p><T>Bu kunda yozuv yo‘q.</T></p>}
+    <h2><T>{p.date ? "Tanlangan kun" : "Kelayotgan yozuvlar"}</T></h2>
+    {!list.data.length && <p><T>Yozuv yo‘q.</T></p>}
     <ul className="divide-y divide-slate-200">{list.data.map((a) => {
       const row = a as unknown as { customers: { full_name: string }; organization_members: { full_name: string } };
       const status = a.status as keyof typeof names;
       return <li key={a.id} className="space-y-2 py-3">
-        <p>{clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers.full_name}, <T>usta:</T> {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}><T>{names[status]}</T></span></p>
-        <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, date, to)}><Submit className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}><T>{label}</T></Submit></form>)}</div>
+        <p><b>{new Date(a.starts_at).toLocaleDateString("en-GB", { timeZone: "Asia/Tashkent" })}</b> {clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers.full_name}, <T>usta:</T> {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}><T>{names[status]}</T></span></p>
+        <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, new Date(a.starts_at).toLocaleDateString("en-CA", { timeZone: "Asia/Tashkent" }), to)}><Submit className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}><T>{label}</T></Submit></form>)}</div>
       </li>;
     })}</ul>
   </Shell>;

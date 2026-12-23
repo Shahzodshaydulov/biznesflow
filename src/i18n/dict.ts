@@ -173,6 +173,9 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Yozuv yo‘q.|Записей нет.
+Tanlangan kun|Выбранный день
+Kelayotgan yozuvlar|Предстоящие записи
 Sozlamalar|Настройки
 Tahlil|Аналитика
 Viloyat|Область

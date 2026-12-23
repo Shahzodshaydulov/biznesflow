@@ -2,7 +2,7 @@ import { T, Input, Select, Option } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
-import { addEmployee, setActive } from "../schedule";
+import { addEmployee, setActive } from "@/app/schedule";
 
 const roles: Record<string, string> = { owner: "Egasi", manager: "Menejer", receptionist: "Administrator", employee: "Xodim" };
 export default async function Page({ searchParams }: { searchParams: Promise<{ xabar?: string }> }) {
