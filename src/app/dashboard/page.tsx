@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { MoneyChart, StatusChart, type Day } from "@/lib/charts";
 import { current } from "@/lib/org";
@@ -27,7 +28,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
   return <Shell title="Boshqaruv">
     <p className="flex flex-wrap gap-3">{periods.map(([n, a, b]) => <Link key={n} href={`/dashboard?from=${a}&to=${b}`}>{n}</Link>)}</p>
     <form className="flex flex-wrap gap-2"><input className="!w-auto" name="from" type="date" aria-label="Boshlanish" defaultValue={from} />
-      <input className="!w-auto" name="to" type="date" aria-label="Tugash" defaultValue={to} /><button className="!w-auto">Ko‘rsatish</button></form>
+      <input className="!w-auto" name="to" type="date" aria-label="Tugash" defaultValue={to} /><Submit className="!w-auto">Ko‘rsatish</Submit></form>
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">{cards.map(([n, v]) => <div key={n} className={`rounded-2xl border p-4 first:col-span-2 ${tones[String(n)] ?? plain}`}>
       <dt className="text-sm opacity-70">{n}</dt><dd className="mt-1 text-2xl font-bold">{v}</dd></div>)}</dl>
     <MoneyChart days={daily.data as Day[]} />

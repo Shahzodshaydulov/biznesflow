@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import { Nav } from "./nav";
 import { logout } from "@/app/actions";
 
@@ -6,7 +7,7 @@ export function Shell({ title, msg, children }: { title: string; msg?: string; c
     <aside className="flex flex-col gap-4 bg-gradient-to-b from-[#1e1b4b] to-[#3b2a80] p-4 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0">
       <p className="px-3 text-xl font-bold text-white">BiznesFlow</p>
       <Nav />
-      <form action={logout} className="lg:mt-auto"><button className="!bg-white/10 hover:!bg-white/20">Chiqish</button></form>
+      <form action={logout} className="lg:mt-auto"><Submit className="!bg-white/10 hover:!bg-white/20">Chiqish</Submit></form>
     </aside>
     <main className="plain content w-full min-w-0 max-w-5xl space-y-5 p-4 sm:p-8">
       <h1>{title}</h1>

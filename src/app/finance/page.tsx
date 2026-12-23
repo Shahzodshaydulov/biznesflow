@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { current } from "@/lib/org";
@@ -46,13 +47,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
         {debts.map((a) => <option key={a.id} value={a.id}>{a.name}, {a.date}, qoldiq {money(a.left)}</option>)}</select>
       <input name="amount_uzs" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
       <select name="method" aria-label="To‘lov turi"><option value="cash">Naqd</option><option value="card">Karta</option><option value="online">Onlayn</option><option value="other">Boshqa</option></select>
-      <button>To‘lovni saqlash</button>
+      <Submit>To‘lovni saqlash</Submit>
     </form>
     <h2 className="font-semibold">Xarajat qo‘shish</h2>
     <form action={spend} className="space-y-2">
       <input name="title" placeholder="Nima uchun" aria-label="Xarajat nomi" required />
       <input name="amount_uzs" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
-      <button>Xarajatni saqlash</button>
+      <Submit>Xarajatni saqlash</Submit>
     </form>
     <p><a href="/finance/export">To‘lovlarni CSV faylga yuklab olish</a></p>
     <h2 className="font-semibold">Oxirgi to‘lovlar</h2>

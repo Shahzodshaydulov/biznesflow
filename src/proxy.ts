@@ -13,8 +13,8 @@ export async function proxy(req: NextRequest) {
       },
     },
   });
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return NextResponse.redirect(new URL("/login", req.url));
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims) return NextResponse.redirect(new URL("/login", req.url));
   return res;
 }
 export const config = { matcher: ["/dashboard/:path*", "/onboarding", "/services", "/customers", "/employees", "/appointments", "/settings", "/finance/:path*", "/branches", "/staff-report", "/customer-report", "/loyalty", "/assistant"] };

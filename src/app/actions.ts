@@ -11,11 +11,12 @@ export async function register(f: FormData) {
   const v = creds.extend({ name: z.string().trim().min(2) }).safeParse(Object.fromEntries(f));
   if (!v.success) return fail("/register", "Ism, email va kamida 8 belgili parol kiriting.");
   const origin = (await headers()).get("origin");
-  const { error } = await (await db()).auth.signUp({
+  const { data, error } = await (await db()).auth.signUp({
     email: v.data.email, password: v.data.password,
     options: { data: { full_name: v.data.name }, emailRedirectTo: `${origin}/auth/callback` },
   });
   if (error) return fail("/register", "Ro‘yxatdan o‘tib bo‘lmadi. Keyinroq qayta urinib ko‘ring.");
+  if (data.session) redirect("/onboarding");
   fail("/login", "Emailingizga yuborilgan havolani oching.");
 }
 

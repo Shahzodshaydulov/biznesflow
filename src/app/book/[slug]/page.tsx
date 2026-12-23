@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/supabase";
 
@@ -29,14 +30,14 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <select name="employee" aria-label="Usta" defaultValue={q.employee ?? ""}><option value="">Istalgan bo‘sh usta</option>
         {biz.staff.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
       <input name="date" type="date" aria-label="Sana" min={today} defaultValue={q.date} required />
-      <button>Bo‘sh vaqtlarni ko‘rish</button>
+      <Submit>Bo‘sh vaqtlarni ko‘rish</Submit>
     </form>
     {slots && (!slots.data?.length ? <p>Bu kunda bo‘sh vaqt yo‘q. Boshqa kunni tanlang.</p> :
       <form action={book} className="space-y-3">
         <select name="time" aria-label="Vaqt" required>{(slots.data as string[]).map((t) => <option key={t}>{t}</option>)}</select>
         <input name="name" placeholder="Ismingiz" aria-label="Ismingiz" required />
         <input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" required />
-        <button>Yozilishni tasdiqlash</button>
+        <Submit>Yozilishni tasdiqlash</Submit>
       </form>)}
   </main>;
 }

@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
@@ -20,14 +21,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       <input name="full_name" placeholder="Ism va familiya" aria-label="Ism" defaultValue={item?.full_name} required />
       <input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" defaultValue={item?.phone} required />
       <input name="notes" placeholder="Izoh" aria-label="Izoh" defaultValue={item?.notes ?? ""} />
-      <button>{item ? "O‘zgarishni saqlash" : "Mijoz qo‘shish"}</button>
+      <Submit>{item ? "O‘zgarishni saqlash" : "Mijoz qo‘shish"}</Submit>
     </form>
-    <form className="flex gap-2"><input name="q" placeholder="Ism yoki telefon bo‘yicha qidirish" aria-label="Qidirish" defaultValue={q} /><button className="!w-auto">Qidirish</button></form>
+    <form className="flex gap-2"><input name="q" placeholder="Ism yoki telefon bo‘yicha qidirish" aria-label="Qidirish" defaultValue={q} /><Submit className="!w-auto">Qidirish</Submit></form>
     {!data.length && <p>{term ? "Hech kim topilmadi." : "Hali mijoz yo‘q."}</p>}
     <ul className="divide-y divide-slate-200">{data.map((c) => <li key={c.id} className="flex flex-wrap items-center gap-3 py-3">
       <span className="flex-1">{c.full_name}, {c.phone}</span>
       <Link href={`${url(n)}&edit=${c.id}`}>Tahrirlash</Link>
-      <details><summary>O‘chirish</summary><form action={remove.bind(null, "customers", c.id)}><button>Ha, o‘chirilsin</button></form></details>
+      <details><summary>O‘chirish</summary><form action={remove.bind(null, "customers", c.id)}><Submit>Ha, o‘chirilsin</Submit></form></details>
     </li>)}</ul>
     <p className="flex gap-4">{n > 1 && <Link href={url(n - 1)}>Oldingi</Link>}{n * SIZE < (count ?? 0) && <Link href={url(n + 1)}>Keyingi</Link>}</p>
   </Shell>;

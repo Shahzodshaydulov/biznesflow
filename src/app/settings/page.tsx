@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { current } from "@/lib/org";
@@ -33,6 +34,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       return <div key={d} className="flex items-center gap-2"><span className="w-28 shrink-0">{d}</span>
         <input name={`o${i}`} type="time" aria-label={`${d}, ochilish`} defaultValue={h?.opens.slice(0, 5)} />
         <input name={`c${i}`} type="time" aria-label={`${d}, yopilish`} defaultValue={h?.closes.slice(0, 5)} /></div>;
-    })}<button>Saqlash</button></form>
+    })}<Submit>Saqlash</Submit></form>
   </Shell>;
 }

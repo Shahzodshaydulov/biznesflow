@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
 import { book, setStatus } from "../schedule";
@@ -28,16 +29,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       {pick("customer", "Mijozni tanlang", customers.data)}{pick("service", "Xizmatni tanlang", services.data)}{pick("employee", "Xodimni tanlang", staff.data)}
       <input name="date" type="date" aria-label="Sana" min={today} defaultValue={date} required />
       <input name="time" type="time" aria-label="Vaqt" required />
-      <button>Yozish</button>
+      <Submit>Yozish</Submit>
     </form>
-    <form className="flex gap-2"><input name="date" type="date" aria-label="Kunni tanlash" defaultValue={date} /><button className="!w-auto">Ko‘rsatish</button></form>
+    <form className="flex gap-2"><input name="date" type="date" aria-label="Kunni tanlash" defaultValue={date} /><Submit className="!w-auto">Ko‘rsatish</Submit></form>
     {!list.data.length && <p>Bu kunda yozuv yo‘q.</p>}
     <ul className="divide-y divide-slate-200">{list.data.map((a) => {
       const row = a as unknown as { customers: { full_name: string }; organization_members: { full_name: string } };
       const status = a.status as keyof typeof names;
       return <li key={a.id} className="space-y-2 py-3">
         <p>{clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers.full_name}, usta: {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}>{names[status]}</span></p>
-        <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, date, to)}><button className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}>{label}</button></form>)}</div>
+        <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, date, to)}><Submit className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}>{label}</Submit></form>)}</div>
       </li>;
     })}</ul>
   </Shell>;

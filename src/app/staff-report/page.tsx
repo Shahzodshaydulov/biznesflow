@@ -1,3 +1,4 @@
+import { Submit } from "@/lib/submit";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
 import { done, money, today } from "@/lib/util";
@@ -31,6 +32,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       <select name="type" aria-label="Turi"><option value="bonus">Bonus</option><option value="fine">Jarima</option></select>
       <input name="amount" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
       <input name="reason" placeholder="Sababi" aria-label="Sababi" required />
-      <button>Saqlash</button></form>
+      <Submit>Saqlash</Submit></form>
   </Shell>;
 }
