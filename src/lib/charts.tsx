@@ -10,9 +10,9 @@ export function MoneyChart({ days }: { days: Day[] }) {
     <h2><T>Tushum va xarajat</T></h2>
     <p className="mb-3 flex gap-4 text-sm"><span className="text-emerald-700"><T>■ Tushum</T></span><span className="text-red-600"><T>■ Xarajat</T></span></p>
     {!max ? <p><T>Bu davrda pul harakati yo‘q.</T></p> : <>
-      <p className="text-sm text-slate-500">Eng yuqori kun: {money(max)}</p>
+      <p className="text-sm text-slate-500"><T>Eng yuqori kun:</T> <T>{money(max)}</T></p>
       <div className="overflow-x-auto"><div className="flex h-52 items-end gap-1 border-b border-slate-200" style={{ minWidth: days.length * 12 }}>
-        {days.map((d) => <div key={d.day} title={`${short(d.day)}: tushum ${money(d.revenue)}, xarajat ${money(d.expenses)}`} className="flex h-full flex-1 items-end justify-center gap-px rounded-t hover:bg-slate-100">
+        {days.map((d) => <div key={d.day} title={`${short(d.day)}: +${Number(d.revenue).toLocaleString("ru-RU")} / −${Number(d.expenses).toLocaleString("ru-RU")}`} className="flex h-full flex-1 items-end justify-center gap-px rounded-t hover:bg-slate-100">
           <div className="w-1/2 max-w-6 rounded-t bg-emerald-500" style={{ height: `${(d.revenue / max) * 100}%` }} />
           <div className="w-1/2 max-w-6 rounded-t bg-red-500" style={{ height: `${(d.expenses / max) * 100}%` }} />
         </div>)}
@@ -30,7 +30,7 @@ export function StatusChart({ total, completed, cancelled }: { total: number; co
     {!total ? <p><T>Bu davrda yozuv yo‘q.</T></p> : <div className="flex flex-wrap items-center gap-6">
       <div className="grid h-36 w-36 place-items-center rounded-full" style={{ background: `conic-gradient(#10b981 0 ${a}%, #ef4444 ${a}% ${b}%, #818cf8 ${b}% 100%)` }}>
         <div className="grid h-24 w-24 place-items-center rounded-full bg-white text-2xl font-bold">{total}</div></div>
-      <div className="space-y-2">{rows.map(([name, n, color]) => <p key={name} className="flex items-center gap-2"><span className={`h-3 w-3 rounded-full ${color}`} />{name}: <b><T>{n}</T></b></p>)}</div>
+      <div className="space-y-2">{rows.map(([name, n, color]) => <p key={name} className="flex items-center gap-2"><span className={`h-3 w-3 rounded-full ${color}`} /><T>{name}</T>: <b><T>{n}</T></b></p>)}</div>
     </div>}
   </section>;
 }

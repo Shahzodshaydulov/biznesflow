@@ -15,7 +15,7 @@ export default function Home() {
       <h2 className="mb-3"><T>Namunaviy kun jadvali</T></h2>
       {sample.map(([time, service, who, tone]) => <div key={time} className="flex gap-3 py-1.5">
         <span className="w-12 pt-3 text-sm text-slate-500">{time}</span>
-        <div className={`flex-1 rounded-xl border-l-4 p-3 ${tone}`}><b>{service}</b><br /><span className="text-sm text-slate-600">{who}</span></div>
+        <div className={`flex-1 rounded-xl border-l-4 p-3 ${tone}`}><b><T>{service}</T></b><br /><span className="text-sm text-slate-600">{who}</span></div>
       </div>)}
     </section>
   </main>;

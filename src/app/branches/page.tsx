@@ -33,6 +33,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       <Select name="member" aria-label="Xodim" required>{m.data.map((x) => <Option key={x.id} value={x.id}>{x.full_name}</Option>)}</Select>
       <Select name="branch" aria-label="Filial"><Option value="">Filialsiz</Option>{b.data.map((x) => <Option key={x.id} value={x.id}>{x.name}</Option>)}</Select>
       <Submit><T>Biriktirish</T></Submit></form>
-    {b.data.length ? <ul>{b.data.map((x) => <li key={x.id}><b>{x.name}</b> {x.address}<br />{m.data.filter((y) => y.branch_id === x.id).map((y) => y.full_name).join(", ") || "Xodim biriktirilmagan"}</li>)}</ul> : <p><T>Hali filial yo‘q.</T></p>}
+    {b.data.length ? <ul>{b.data.map((x) => <li key={x.id}><b>{x.name}</b> {x.address}<br />{m.data.filter((y) => y.branch_id === x.id).map((y) => y.full_name).join(", ") || <T>Xodim biriktirilmagan</T>}</li>)}</ul> : <p><T>Hali filial yo‘q.</T></p>}
   </Shell>;
 }

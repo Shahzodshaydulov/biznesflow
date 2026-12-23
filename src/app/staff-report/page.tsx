@@ -21,11 +21,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
   const rows = data as Row[];
   const max = rows[0]?.sales ?? 0;
   return <Shell title="Xodimlar tahlili (shu oy)" msg={xabar}>
-    {max > 0 && <p className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800"><T>🏆 Oyning eng ko‘p savdo qilgan xodimi: </T><b>{rows[0].name}</b>, {money(max)}. Quyida unga bonus yozishingiz mumkin.</p>}
+    {max > 0 && <p className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800"><T>🏆 Oyning eng ko‘p savdo qilgan xodimi: </T><b>{rows[0].name}</b>, <T>{money(max)}</T>. <T>Quyida unga bonus yozishingiz mumkin.</T></p>}
     <ul>{rows.map((r) => <li key={r.id}>
-      <p className="flex flex-wrap justify-between gap-2"><b>{r.name}{r.branch && `, ${r.branch}`}</b><span>{r.done} <T>ta xizmat</T>, {money(r.sales)}</span></p>
+      <p className="flex flex-wrap justify-between gap-2"><b>{r.name}{r.branch && `, ${r.branch}`}</b><span>{r.done} <T>ta xizmat</T>, <T>{money(r.sales)}</T></span></p>
       <div className="my-2 h-2 rounded-full bg-indigo-500" style={{ width: max ? `${(r.sales / max) * 100}%` : 0 }} />
-      {r.adjust !== 0 && <p className={r.adjust > 0 ? "text-emerald-700" : "text-red-700"}>{r.adjust > 0 ? "Bonus" : "Jarima"} (jami): {money(Math.abs(r.adjust))}</p>}
+      {r.adjust !== 0 && <p className={r.adjust > 0 ? "text-emerald-700" : "text-red-700"}><T>{r.adjust > 0 ? "Bonus" : "Jarima"}</T> <T>(jami):</T> <T>{money(Math.abs(r.adjust))}</T></p>}
     </li>)}</ul>
     <h2><T>Bonus yoki jarima</T></h2>
     <form action={adjust} className="space-y-2">

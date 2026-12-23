@@ -45,7 +45,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     <h2 className="font-semibold"><T>To‘lov qabul qilish</T></h2>
     <form action={pay} className="space-y-2">
       <Select name="appointment_id" aria-label="Yozuv" required defaultValue=""><Option value="" disabled>Yozuvni tanlang</Option>
-        {debts.map((a) => <Option key={a.id} value={a.id}>{a.name}, {a.date}, <T>qoldiq</T> {money(a.left)}</Option>)}</Select>
+        {debts.map((a) => <Option key={a.id} value={a.id}>{a.name}, {a.date}, <T>qoldiq</T> <T>{money(a.left)}</T></Option>)}</Select>
       <Input name="amount_uzs" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
       <Select name="method" aria-label="To‘lov turi"><Option value="cash">Naqd</Option><Option value="card">Karta</Option><Option value="online">Onlayn</Option><Option value="other">Boshqa</Option></Select>
       <Submit><T>To‘lovni saqlash</T></Submit>
@@ -58,8 +58,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     </form>
     <p><a href="/finance/export"><T>To‘lovlarni CSV faylga yuklab olish</T></a></p>
     <h2 className="font-semibold"><T>Oxirgi to‘lovlar</T></h2>
-    {payments.data.length ? <ul>{payments.data.map((p) => <li key={p.id}>{day(p.paid_at)}: <b className="text-emerald-700">+{money(p.amount_uzs)}</b></li>)}</ul> : <p><T>Hali to‘lov yo‘q.</T></p>}
+    {payments.data.length ? <ul>{payments.data.map((p) => <li key={p.id}>{day(p.paid_at)}: <b className="text-emerald-700">+<T>{money(p.amount_uzs)}</T></b></li>)}</ul> : <p><T>Hali to‘lov yo‘q.</T></p>}
     <h2 className="font-semibold"><T>Oxirgi xarajatlar</T></h2>
-    {expenses.data.length ? <ul>{expenses.data.map((e) => <li key={e.id}>{e.spent_on}: {e.title} <b className="text-red-700">−{money(e.amount_uzs)}</b></li>)}</ul> : <p><T>Hali xarajat yo‘q.</T></p>}
+    {expenses.data.length ? <ul>{expenses.data.map((e) => <li key={e.id}>{e.spent_on}: {e.title} <b className="text-red-700">−<T>{money(e.amount_uzs)}</T></b></li>)}</ul> : <p><T>Hali xarajat yo‘q.</T></p>}
   </Shell>;
 }

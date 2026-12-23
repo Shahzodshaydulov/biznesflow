@@ -173,6 +173,53 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+ta|шт.
+Eng yuqori kun:|Самый высокий день:
+(jami):|(всего):
+Quyida unga bonus yozishingiz mumkin.|Ниже можно начислить ему бонус.
+Xodim biriktirilmagan|Сотрудники не назначены
+Soch olish|Стрижка
+Soch bo‘yash|Окрашивание
+Soqol tekislash|Оформление бороды
+Manikyur|Маникюр
+AI javobi juda uzoq kutildi. Qayta urinib ko‘ring.|ИИ отвечает слишком долго. Попробуйте ещё раз.
+AI yordamchi hali sozlanmagan: GROQ_API_KEY kiritilmagan.|ИИ-помощник не настроен: нет GROQ_API_KEY.
+Barcha maydonlarni to‘ldiring.|Заполните все поля.
+Bepul limit vaqtincha tugadi. Birozdan keyin urinib ko‘ring.|Бесплатный лимит исчерпан. Попробуйте позже.
+Biznes yaratilmadi.|Не удалось создать бизнес.
+Bu manzil band.|Этот адрес занят.
+Bu telefon raqamli mijoz allaqachon bor.|Клиент с этим номером уже есть.
+Email yoki parol noto‘g‘ri.|Неверная почта или пароль.
+Emailingizga yuborilgan havolani oching.|Откройте ссылку из письма.
+Ism va lavozimni kiriting.|Введите имя и должность.
+Ism va telefonni +998901234567 ko‘rinishida kiriting.|Введите имя и телефон в формате +998901234567.
+Ism, email va kamida 8 belgili parol kiriting.|Введите имя, почту и пароль от 8 символов.
+Javob bo‘sh qaytdi. Qayta urinib ko‘ring.|Пустой ответ. Попробуйте ещё раз.
+Kamida bitta ish kunini kiriting.|Укажите хотя бы один рабочий день.
+Manzil faqat kichik lotin harflari, raqam va chiziqchadan iborat bo‘lsin.|Адрес: только строчные латинские буквы, цифры и дефис.
+Ma’lumotni yuklab bo‘lmadi.|Не удалось загрузить данные.
+Nom, narx va davomiylikni to‘g‘ri kiriting.|Проверьте название, цену и длительность.
+O‘chirib bo‘lmadi. Unga bog‘langan yozuvlar bo‘lishi mumkin.|Не удалось удалить. Возможно, есть связанные записи.
+O‘zgartirib bo‘lmadi.|Не удалось изменить.
+Qo‘shib bo‘lmadi. Buni faqat biznes egasi qila oladi.|Добавлять может только владелец.
+Ro‘yxatdan o‘tib bo‘lmadi. Keyinroq qayta urinib ko‘ring.|Не удалось зарегистрироваться. Попробуйте позже.
+Ruxsat yo‘q yoki kunlik 30 ta savol limiti tugadi.|Нет доступа или исчерпан лимит 30 вопросов в день.
+Saqlab bo‘lmadi. Ruxsatingizni tekshiring.|Не удалось сохранить. Проверьте права.
+Saqlab bo‘lmadi. Xarajatni faqat egasi yoki menejer qo‘shadi.|Расход добавляет только владелец или менеджер.
+Xarajat nomi va summasini kiriting.|Введите название и сумму расхода.
+Yozib bo‘lmadi.|Не удалось записать.
+Yozib bo‘lmadi. Qayta urinib ko‘ring.|Не удалось записать. Попробуйте ещё раз.
+Yozuv, summa va to‘lov turini kiriting.|Укажите запись, сумму и способ оплаты.
+Tarif bo‘yicha xodimlar limiti tugadi|Достигнут лимит сотрудников по тарифу
+Obuna faol emas|Подписка не активна
+O‘tgan vaqtga yozib bo‘lmaydi|Нельзя записать на прошедшее время
+Xizmat topilmadi|Услуга не найдена
+Xodim topilmadi|Сотрудник не найден
+To‘lov xizmat narxidan oshib ketadi|Оплата превышает стоимость услуги
+Bekor qilingan yozuvga to‘lov qabul qilinmaydi|Нельзя оплатить отменённую запись
+Ism yoki telefon noto‘g‘ri|Неверное имя или телефон
+Bu vaqt band. Boshqasini tanlang|Это время занято. Выберите другое
+Yozuvlar soni cheklangan. Biznesga qo‘ng‘iroq qiling|Лимит записей. Позвоните в салон
 Yozuv|Запись
 Yuklanmoqda|Загрузка
 🏆 Oyning eng ko‘p savdo qilgan xodimi:|🏆 Лучший по продажам за месяц:`;

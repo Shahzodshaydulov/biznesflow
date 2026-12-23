@@ -20,7 +20,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     </form>
     {!data.length && <p><T>Hali xizmat yo‘q. Birinchisini yuqorida qo‘shing.</T></p>}
     <ul className="divide-y divide-slate-200">{data.map((s) => <li key={s.id} className="flex flex-wrap items-center gap-3 py-3">
-      <span className="flex-1">{s.name}, {s.duration_min} <T>daqiqa</T>, {Number(s.price_uzs).toLocaleString("ru-RU")} so‘m</span>
+      <span className="flex-1">{s.name}, {s.duration_min} <T>daqiqa</T>, {Number(s.price_uzs).toLocaleString("ru-RU")} <T>so‘m</T></span>
       <Link href={`/services?edit=${s.id}`}><T>Tahrirlash</T></Link>
       <details><summary><T>O‘chirish</T></summary><form action={remove.bind(null, "services", s.id)}><Submit><T>Ha, o‘chirilsin</T></Submit></form></details>
     </li>)}</ul>
