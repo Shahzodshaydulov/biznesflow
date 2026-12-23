@@ -6,7 +6,7 @@ const Lang = createContext("uz");
 export function LangProvider({ lang, children }: { lang: string; children: React.ReactNode }) {
   const pick = (l: string) => { document.cookie = `lang=${l}; path=/; max-age=31536000`; location.reload(); };
   return <Lang.Provider value={lang}>{children}
-    <div className="fixed right-3 bottom-3 z-50 flex gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-lg">
+    <div className="absolute right-3 top-3 z-50 flex gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-lg">
       {[["uz", "O‘zbek"], ["ru", "Русский"]].map(([l, n]) => <button key={l} type="button" onClick={() => pick(l)} aria-pressed={lang === l}
         className={`!w-auto !min-h-0 !rounded-full !px-3 !py-1 text-sm ${lang === l ? "" : "!bg-transparent !text-slate-700"}`}>{n}</button>)}
     </div></Lang.Provider>;
