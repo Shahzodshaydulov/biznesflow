@@ -7,7 +7,7 @@ import { Chat } from "./chat";
 async function ask(_: string, f: FormData): Promise<string> {
   "use server";
   const question = String(f.get("q")).trim().slice(0, 500);
-  if (!process.env.GROQ_API_KEY) return "AI yordamchi hali sozlanmagan: GROQ_API_KEY kiritilmagan.";
+  if (!process.env.GROQ_API_KEY && !process.env.GEMINI_API_KEY) return "AI yordamchi hali sozlanmagan.";
   const { supabase, org } = await current();
   const allow = await supabase.rpc("ai_allow", { p_org: org });
   if (!allow.data) return "Ruxsat yo‘q yoki kunlik 30 ta savol limiti tugadi.";
@@ -16,23 +16,28 @@ async function ask(_: string, f: FormData): Promise<string> {
   if (s.error || staff.error) return "Ma’lumotni yuklab bo‘lmadi.";
   // Mijozlarning shaxsiy ma’lumotlari AI xizmatiga yuborilmaydi
   const context = JSON.stringify({ stats: s.data, staff: (staff.data as { done: number; sales: number }[]).map((x, i) => ({ xodim: i + 1, done: x.done, sales: x.sales })) });
-  // Bitta so‘rov va qat’iy vaqt chegarasi: sahifa qulab tushmasligi uchun
-  const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-    method: "POST", signal: AbortSignal.timeout(20000),
-    headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b", reasoning_effort: "low", max_completion_tokens: 1500,
-      messages: [
-        { role: "system", content: `${(await cookies()).get("lang")?.value === "ru" ? "Отвечай только на русском языке. " : ""}Sen biznes yordamchisisan. Qisqa (150 so‘zgacha), oddiy matn bilan javob ber (ko‘rsatma bo‘lmasa o‘zbek lotin tilida), jadval va belgilarsiz. Faqat berilgan ma’lumotga tayan. Shu oy: ${context}` },
-        { role: "user", content: question },
-      ],
-    }),
-  }).catch(() => null);
-  if (!res) return "AI javobi juda uzoq kutildi. Qayta urinib ko‘ring.";
-  if (res.status === 429) return "Bepul limit vaqtincha tugadi. Birozdan keyin urinib ko‘ring.";
-  if (!res.ok) return `AI xizmati javob bermadi (xato ${res.status}). Birozdan keyin urinib ko‘ring.`;
-  const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-  return body.choices?.[0]?.message?.content || "Javob bo‘sh qaytdi. Qayta urinib ko‘ring.";
+  const russian = (await cookies()).get("lang")?.value === "ru";
+  const system = `${russian ? "Отвечай только на грамотном русском языке." : "Faqat adabiy o‘zbek tilida, lotin yozuvida javob ber. Sodda, qisqa gaplar tuz. Turkcha, ruscha va inglizcha so‘zlarni aralashtirma, so‘zma-so‘z tarjima qilma. O‘, g‘ harflarini to‘g‘ri yoz. Foydalanuvchiga «siz» deb murojaat qil. Atamalar: tushum, xarajat, foyda, mijoz, xodim, xizmat, yozuv."}
+Sen xizmat ko‘rsatuvchi biznes uchun maslahatchisan. 150 so‘zdan oshirma, jadval va maxsus belgilarsiz oddiy matn yoz. Faqat berilgan ma’lumotga tayan, pul birligi so‘m. Shu oy: ${context}`;
+  // Avval Gemini (o‘zbekchasi yaxshiroq), ishlamasa Groq
+  const post = (url: string, headers: Record<string, string>, body: object) =>
+    fetch(url, { method: "POST", signal: AbortSignal.timeout(15000), headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (process.env.GEMINI_API_KEY) {
+    const g = await post(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || "gemini-3.8-flash"}:generateContent`,
+      { "x-goog-api-key": process.env.GEMINI_API_KEY },
+      { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text: question }] }] });
+    const text = (g?.candidates?.[0]?.content?.parts as { text?: string; thought?: boolean }[] | undefined)?.filter((p) => !p.thought).map((p) => p.text ?? "").join("");
+    if (text) return text;
+  }
+  if (process.env.GROQ_API_KEY) {
+    const r = await post("https://api.groq.com/openai/v1/chat/completions", { authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+      { model: process.env.GROQ_MODEL || "openai/gpt-oss-120b", temperature: 0.3, max_completion_tokens: 1500,
+        messages: [{ role: "system", content: system }, { role: "user", content: question }] });
+    const text = r?.choices?.[0]?.message?.content as string | undefined;
+    if (text) return text;
+  }
+  return "AI xizmati hozir band. Birozdan keyin urinib ko‘ring.";
 }
 export default function Page() {
   return <Shell title="AI yordamchi"><Chat ask={ask} /></Shell>;
