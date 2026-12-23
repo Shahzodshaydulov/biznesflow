@@ -173,6 +173,9 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Telegram xabarlari|Уведомления Telegram
+Botga /start yuboring, keyin @userinfobot bergan ID raqamingizni kiriting. Faqat biznes egasi ulay oladi.|Отправьте боту /start, затем введите ID от @userinfobot. Подключить может только владелец.
+Ulash|Подключить
 ta|шт.
 Eng yuqori kun:|Самый высокий день:
 (jami):|(всего):

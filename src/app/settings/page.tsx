@@ -19,6 +19,13 @@ async function save(f: FormData) {
   redirect(`/settings?xabar=${encodeURIComponent(ins.error ? "Saqlab bo‘lmadi." : "Saqlandi.")}`);
 }
 
+async function connect(f: FormData) {
+  "use server";
+  const { supabase, org } = await current();
+  const { error } = await supabase.rpc("set_telegram", { p_org: org, p_chat: String(f.get("chat")).trim() });
+  redirect(`/settings?xabar=${encodeURIComponent(error ? "Saqlab bo‘lmadi." : "Saqlandi.")}`);
+}
+
 export default async function Page({ searchParams }: { searchParams: Promise<{ xabar?: string }> }) {
   const { xabar } = await searchParams;
   const { supabase, org } = await current();
@@ -36,5 +43,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
         <Input name={`o${i}`} type="time" aria-label={`${d}, ochilish`} defaultValue={h?.opens.slice(0, 5)} />
         <Input name={`c${i}`} type="time" aria-label={`${d}, yopilish`} defaultValue={h?.closes.slice(0, 5)} /></div>;
     })}<Submit><T>Saqlash</T></Submit></form>
+    <h2><T>Telegram xabarlari</T></h2>
+    <p><T>Botga /start yuboring, keyin @userinfobot bergan ID raqamingizni kiriting. Faqat biznes egasi ulay oladi.</T></p>
+    <form action={connect} className="space-y-2"><Input name="chat" inputMode="numeric" placeholder="Telegram ID" aria-label="Telegram ID" required /><Submit><T>Ulash</T></Submit></form>
   </Shell>;
 }
