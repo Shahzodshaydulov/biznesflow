@@ -1,3 +1,4 @@
+import { T, Input } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { current } from "@/lib/org";
@@ -12,16 +13,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
   const item = data.find((s) => s.id === edit);
   return <Shell title="Xizmatlar" msg={xabar}>
     <form key={item?.id ?? "new"} action={save.bind(null, "services", item?.id ?? null)} className="space-y-2">
-      <input name="name" placeholder="Xizmat nomi" aria-label="Xizmat nomi" defaultValue={item?.name} required />
-      <input name="price_uzs" type="number" min="0" placeholder="Narxi (so‘m)" aria-label="Narxi" defaultValue={item?.price_uzs} required />
-      <input name="duration_min" type="number" min="5" placeholder="Davomiyligi (daqiqa)" aria-label="Davomiyligi" defaultValue={item?.duration_min} required />
-      <Submit>{item ? "O‘zgarishni saqlash" : "Xizmat qo‘shish"}</Submit>
+      <Input name="name" placeholder="Xizmat nomi" aria-label="Xizmat nomi" defaultValue={item?.name} required />
+      <Input name="price_uzs" type="number" min="0" placeholder="Narxi (so‘m)" aria-label="Narxi" defaultValue={item?.price_uzs} required />
+      <Input name="duration_min" type="number" min="5" placeholder="Davomiyligi (daqiqa)" aria-label="Davomiyligi" defaultValue={item?.duration_min} required />
+      <Submit><T>{item ? "O‘zgarishni saqlash" : "Xizmat qo‘shish"}</T></Submit>
     </form>
-    {!data.length && <p>Hali xizmat yo‘q. Birinchisini yuqorida qo‘shing.</p>}
+    {!data.length && <p><T>Hali xizmat yo‘q. Birinchisini yuqorida qo‘shing.</T></p>}
     <ul className="divide-y divide-slate-200">{data.map((s) => <li key={s.id} className="flex flex-wrap items-center gap-3 py-3">
-      <span className="flex-1">{s.name}, {s.duration_min} daqiqa, {Number(s.price_uzs).toLocaleString("ru-RU")} so‘m</span>
-      <Link href={`/services?edit=${s.id}`}>Tahrirlash</Link>
-      <details><summary>O‘chirish</summary><form action={remove.bind(null, "services", s.id)}><Submit>Ha, o‘chirilsin</Submit></form></details>
+      <span className="flex-1">{s.name}, {s.duration_min} <T>daqiqa</T>, {Number(s.price_uzs).toLocaleString("ru-RU")} so‘m</span>
+      <Link href={`/services?edit=${s.id}`}><T>Tahrirlash</T></Link>
+      <details><summary><T>O‘chirish</T></summary><form action={remove.bind(null, "services", s.id)}><Submit><T>Ha, o‘chirilsin</T></Submit></form></details>
     </li>)}</ul>
   </Shell>;
 }

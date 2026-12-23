@@ -1,3 +1,4 @@
+import { T, Input } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { current } from "@/lib/org";
@@ -18,18 +19,18 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
   const url = (p: number) => `/customers?q=${encodeURIComponent(q)}&page=${p}`;
   return <Shell title="Mijozlar" msg={xabar}>
     <form key={item?.id ?? "new"} action={save.bind(null, "customers", item?.id ?? null)} className="space-y-2">
-      <input name="full_name" placeholder="Ism va familiya" aria-label="Ism" defaultValue={item?.full_name} required />
-      <input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" defaultValue={item?.phone} required />
-      <input name="notes" placeholder="Izoh" aria-label="Izoh" defaultValue={item?.notes ?? ""} />
-      <Submit>{item ? "O‘zgarishni saqlash" : "Mijoz qo‘shish"}</Submit>
+      <Input name="full_name" placeholder="Ism va familiya" aria-label="Ism" defaultValue={item?.full_name} required />
+      <Input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" defaultValue={item?.phone} required />
+      <Input name="notes" placeholder="Izoh" aria-label="Izoh" defaultValue={item?.notes ?? ""} />
+      <Submit><T>{item ? "O‘zgarishni saqlash" : "Mijoz qo‘shish"}</T></Submit>
     </form>
-    <form className="flex gap-2"><input name="q" placeholder="Ism yoki telefon bo‘yicha qidirish" aria-label="Qidirish" defaultValue={q} /><Submit className="!w-auto">Qidirish</Submit></form>
-    {!data.length && <p>{term ? "Hech kim topilmadi." : "Hali mijoz yo‘q."}</p>}
+    <form className="flex gap-2"><Input name="q" placeholder="Ism yoki telefon bo‘yicha qidirish" aria-label="Qidirish" defaultValue={q} /><Submit className="!w-auto"><T>Qidirish</T></Submit></form>
+    {!data.length && <p><T>{term ? "Hech kim topilmadi." : "Hali mijoz yo‘q."}</T></p>}
     <ul className="divide-y divide-slate-200">{data.map((c) => <li key={c.id} className="flex flex-wrap items-center gap-3 py-3">
       <span className="flex-1">{c.full_name}, {c.phone}</span>
-      <Link href={`${url(n)}&edit=${c.id}`}>Tahrirlash</Link>
-      <details><summary>O‘chirish</summary><form action={remove.bind(null, "customers", c.id)}><Submit>Ha, o‘chirilsin</Submit></form></details>
+      <Link href={`${url(n)}&edit=${c.id}`}><T>Tahrirlash</T></Link>
+      <details><summary><T>O‘chirish</T></summary><form action={remove.bind(null, "customers", c.id)}><Submit><T>Ha, o‘chirilsin</T></Submit></form></details>
     </li>)}</ul>
-    <p className="flex gap-4">{n > 1 && <Link href={url(n - 1)}>Oldingi</Link>}{n * SIZE < (count ?? 0) && <Link href={url(n + 1)}>Keyingi</Link>}</p>
+    <p className="flex gap-4">{n > 1 && <Link href={url(n - 1)}><T>Oldingi</T></Link>}{n * SIZE < (count ?? 0) && <Link href={url(n + 1)}><T>Keyingi</T></Link>}</p>
   </Shell>;
 }

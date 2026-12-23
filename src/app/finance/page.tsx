@@ -1,3 +1,4 @@
+import { T, Input, Select, Option } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -41,24 +42,24 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     name: (a as unknown as { customers: { full_name: string } }).customers.full_name,
     left: a.price_uzs - a.payments.reduce((s, p) => s + p.amount_uzs, 0) })).filter((a) => a.left > 0);
   return <Shell title="Moliya" msg={xabar}>
-    <h2 className="font-semibold">To‘lov qabul qilish</h2>
+    <h2 className="font-semibold"><T>To‘lov qabul qilish</T></h2>
     <form action={pay} className="space-y-2">
-      <select name="appointment_id" aria-label="Yozuv" required defaultValue=""><option value="" disabled>Yozuvni tanlang</option>
-        {debts.map((a) => <option key={a.id} value={a.id}>{a.name}, {a.date}, qoldiq {money(a.left)}</option>)}</select>
-      <input name="amount_uzs" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
-      <select name="method" aria-label="To‘lov turi"><option value="cash">Naqd</option><option value="card">Karta</option><option value="online">Onlayn</option><option value="other">Boshqa</option></select>
-      <Submit>To‘lovni saqlash</Submit>
+      <Select name="appointment_id" aria-label="Yozuv" required defaultValue=""><Option value="" disabled>Yozuvni tanlang</Option>
+        {debts.map((a) => <Option key={a.id} value={a.id}>{a.name}, {a.date}, <T>qoldiq</T> {money(a.left)}</Option>)}</Select>
+      <Input name="amount_uzs" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
+      <Select name="method" aria-label="To‘lov turi"><Option value="cash">Naqd</Option><Option value="card">Karta</Option><Option value="online">Onlayn</Option><Option value="other">Boshqa</Option></Select>
+      <Submit><T>To‘lovni saqlash</T></Submit>
     </form>
-    <h2 className="font-semibold">Xarajat qo‘shish</h2>
+    <h2 className="font-semibold"><T>Xarajat qo‘shish</T></h2>
     <form action={spend} className="space-y-2">
-      <input name="title" placeholder="Nima uchun" aria-label="Xarajat nomi" required />
-      <input name="amount_uzs" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
-      <Submit>Xarajatni saqlash</Submit>
+      <Input name="title" placeholder="Nima uchun" aria-label="Xarajat nomi" required />
+      <Input name="amount_uzs" type="number" min="1" placeholder="Summa (so‘m)" aria-label="Summa" required />
+      <Submit><T>Xarajatni saqlash</T></Submit>
     </form>
-    <p><a href="/finance/export">To‘lovlarni CSV faylga yuklab olish</a></p>
-    <h2 className="font-semibold">Oxirgi to‘lovlar</h2>
-    {payments.data.length ? <ul>{payments.data.map((p) => <li key={p.id}>{day(p.paid_at)}: <b className="text-emerald-700">+{money(p.amount_uzs)}</b></li>)}</ul> : <p>Hali to‘lov yo‘q.</p>}
-    <h2 className="font-semibold">Oxirgi xarajatlar</h2>
-    {expenses.data.length ? <ul>{expenses.data.map((e) => <li key={e.id}>{e.spent_on}: {e.title} <b className="text-red-700">−{money(e.amount_uzs)}</b></li>)}</ul> : <p>Hali xarajat yo‘q.</p>}
+    <p><a href="/finance/export"><T>To‘lovlarni CSV faylga yuklab olish</T></a></p>
+    <h2 className="font-semibold"><T>Oxirgi to‘lovlar</T></h2>
+    {payments.data.length ? <ul>{payments.data.map((p) => <li key={p.id}>{day(p.paid_at)}: <b className="text-emerald-700">+{money(p.amount_uzs)}</b></li>)}</ul> : <p><T>Hali to‘lov yo‘q.</T></p>}
+    <h2 className="font-semibold"><T>Oxirgi xarajatlar</T></h2>
+    {expenses.data.length ? <ul>{expenses.data.map((e) => <li key={e.id}>{e.spent_on}: {e.title} <b className="text-red-700">−{money(e.amount_uzs)}</b></li>)}</ul> : <p><T>Hali xarajat yo‘q.</T></p>}
   </Shell>;
 }

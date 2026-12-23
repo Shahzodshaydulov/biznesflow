@@ -1,3 +1,4 @@
+import { T, Input, Select, Option } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
@@ -23,22 +24,22 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
   ]);
   if (list.error || customers.error || staff.error || services.error) throw new Error("Yozuvlarni yuklab bo‘lmadi");
   const pick = (name: string, label: string, rows: { id: string; name: string }[]) =>
-    <select name={name} aria-label={label} required defaultValue=""><option value="" disabled>{label}</option>{rows.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>;
+    <Select name={name} aria-label={label} required defaultValue=""><Option value="" disabled>{label}</Option>{rows.map((r) => <Option key={r.id} value={r.id}>{r.name}</Option>)}</Select>;
   return <Shell title="Yozuvlar" msg={p.xabar}>
     <form action={book} className="space-y-2">
       {pick("customer", "Mijozni tanlang", customers.data)}{pick("service", "Xizmatni tanlang", services.data)}{pick("employee", "Xodimni tanlang", staff.data)}
-      <input name="date" type="date" aria-label="Sana" min={today} defaultValue={date} required />
-      <input name="time" type="time" aria-label="Vaqt" required />
-      <Submit>Yozish</Submit>
+      <Input name="date" type="date" aria-label="Sana" min={today} defaultValue={date} required />
+      <Input name="time" type="time" aria-label="Vaqt" required />
+      <Submit><T>Yozish</T></Submit>
     </form>
-    <form className="flex gap-2"><input name="date" type="date" aria-label="Kunni tanlash" defaultValue={date} /><Submit className="!w-auto">Ko‘rsatish</Submit></form>
-    {!list.data.length && <p>Bu kunda yozuv yo‘q.</p>}
+    <form className="flex gap-2"><Input name="date" type="date" aria-label="Kunni tanlash" defaultValue={date} /><Submit className="!w-auto"><T>Ko‘rsatish</T></Submit></form>
+    {!list.data.length && <p><T>Bu kunda yozuv yo‘q.</T></p>}
     <ul className="divide-y divide-slate-200">{list.data.map((a) => {
       const row = a as unknown as { customers: { full_name: string }; organization_members: { full_name: string } };
       const status = a.status as keyof typeof names;
       return <li key={a.id} className="space-y-2 py-3">
-        <p>{clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers.full_name}, usta: {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}>{names[status]}</span></p>
-        <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, date, to)}><Submit className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}>{label}</Submit></form>)}</div>
+        <p>{clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers.full_name}, <T>usta:</T> {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}><T>{names[status]}</T></span></p>
+        <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, date, to)}><Submit className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}><T>{label}</T></Submit></form>)}</div>
       </li>;
     })}</ul>
   </Shell>;

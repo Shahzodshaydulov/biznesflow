@@ -1,3 +1,4 @@
+import { T, Input } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -27,13 +28,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
   ]);
   if (biz.error || hours.error) throw new Error("Sozlamalarni yuklab bo‘lmadi");
   return <Shell title="Ish vaqti" msg={xabar}>
-    <p>Mijozlar uchun sahifa: <Link href={`/book/${biz.data.slug}`}>/book/{biz.data.slug}</Link></p>
-    <p>Dam olish kunining maydonlarini bo‘sh qoldiring.</p>
+    <p><T>Mijozlar uchun sahifa: </T><Link href={`/book/${biz.data.slug}`}>/book/{biz.data.slug}</Link></p>
+    <p><T>Dam olish kunining maydonlarini bo‘sh qoldiring.</T></p>
     <form action={save} className="hours space-y-2">{days.map((d, i) => {
       const h = hours.data.find((x) => x.weekday === i);
-      return <div key={d} className="flex items-center gap-2"><span className="w-28 shrink-0">{d}</span>
-        <input name={`o${i}`} type="time" aria-label={`${d}, ochilish`} defaultValue={h?.opens.slice(0, 5)} />
-        <input name={`c${i}`} type="time" aria-label={`${d}, yopilish`} defaultValue={h?.closes.slice(0, 5)} /></div>;
-    })}<Submit>Saqlash</Submit></form>
+      return <div key={d} className="flex items-center gap-2"><span className="w-28 shrink-0"><T>{d}</T></span>
+        <Input name={`o${i}`} type="time" aria-label={`${d}, ochilish`} defaultValue={h?.opens.slice(0, 5)} />
+        <Input name={`c${i}`} type="time" aria-label={`${d}, yopilish`} defaultValue={h?.closes.slice(0, 5)} /></div>;
+    })}<Submit><T>Saqlash</T></Submit></form>
   </Shell>;
 }

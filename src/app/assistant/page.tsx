@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { current } from "@/lib/org";
 import { Shell } from "@/lib/shell";
 import { today } from "@/lib/util";
@@ -22,7 +23,7 @@ async function ask(_: string, f: FormData): Promise<string> {
     body: JSON.stringify({
       model: process.env.GROQ_MODEL || "openai/gpt-oss-120b", reasoning_effort: "low", max_completion_tokens: 1500,
       messages: [
-        { role: "system", content: `Sen biznes yordamchisisan. Faqat o‘zbek tilida (lotin), qisqa (150 so‘zgacha), oddiy matn bilan javob ber, jadval va belgilarsiz. Faqat berilgan ma’lumotga tayan. Shu oy: ${context}` },
+        { role: "system", content: `${(await cookies()).get("lang")?.value === "ru" ? "Отвечай только на русском языке. " : ""}Sen biznes yordamchisisan. Qisqa (150 so‘zgacha), oddiy matn bilan javob ber (ko‘rsatma bo‘lmasa o‘zbek lotin tilida), jadval va belgilarsiz. Faqat berilgan ma’lumotga tayan. Shu oy: ${context}` },
         { role: "user", content: question },
       ],
     }),

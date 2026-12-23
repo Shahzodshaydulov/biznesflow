@@ -1,3 +1,4 @@
+import { T, Input, Select, Option } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/lib/supabase";
@@ -23,21 +24,21 @@ export default async function Page({ params, searchParams }: { params: Promise<{
     redirect(`/book/${encodeURIComponent(slug)}?xabar=${encodeURIComponent(message)}`);
   }
 
-  return <main><h1>{biz.name}</h1>{q.xabar && <p role="status">{q.xabar}</p>}
+  return <main><h1>{biz.name}</h1>{q.xabar && <p role="status"><T>{q.xabar}</T></p>}
     <form className="space-y-3">
-      <select name="service" aria-label="Xizmat" required defaultValue={q.service ?? ""}><option value="" disabled>Xizmatni tanlang</option>
-        {biz.services.map((s) => <option key={s.id} value={s.id}>{s.name}, {s.price.toLocaleString("ru-RU")} so‘m</option>)}</select>
-      <select name="employee" aria-label="Usta" defaultValue={q.employee ?? ""}><option value="">Istalgan bo‘sh usta</option>
-        {biz.staff.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
-      <input name="date" type="date" aria-label="Sana" min={today} defaultValue={q.date} required />
-      <Submit>Bo‘sh vaqtlarni ko‘rish</Submit>
+      <Select name="service" aria-label="Xizmat" required defaultValue={q.service ?? ""}><Option value="" disabled>Xizmatni tanlang</Option>
+        {biz.services.map((s) => <Option key={s.id} value={s.id}>{s.name}, {s.price.toLocaleString("ru-RU")} so‘m</Option>)}</Select>
+      <Select name="employee" aria-label="Usta" defaultValue={q.employee ?? ""}><Option value="">Istalgan bo‘sh usta</Option>
+        {biz.staff.map((s) => <Option key={s.id} value={s.id}>{s.name}</Option>)}</Select>
+      <Input name="date" type="date" aria-label="Sana" min={today} defaultValue={q.date} required />
+      <Submit><T>Bo‘sh vaqtlarni ko‘rish</T></Submit>
     </form>
-    {slots && (!slots.data?.length ? <p>Bu kunda bo‘sh vaqt yo‘q. Boshqa kunni tanlang.</p> :
+    {slots && (!slots.data?.length ? <p><T>Bu kunda bo‘sh vaqt yo‘q. Boshqa kunni tanlang.</T></p> :
       <form action={book} className="space-y-3">
-        <select name="time" aria-label="Vaqt" required>{(slots.data as string[]).map((t) => <option key={t}>{t}</option>)}</select>
-        <input name="name" placeholder="Ismingiz" aria-label="Ismingiz" required />
-        <input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" required />
-        <Submit>Yozilishni tasdiqlash</Submit>
+        <Select name="time" aria-label="Vaqt" required>{(slots.data as string[]).map((t) => <Option key={t}>{t}</Option>)}</Select>
+        <Input name="name" placeholder="Ismingiz" aria-label="Ismingiz" required />
+        <Input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" required />
+        <Submit><T>Yozilishni tasdiqlash</T></Submit>
       </form>)}
   </main>;
 }

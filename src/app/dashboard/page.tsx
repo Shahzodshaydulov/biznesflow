@@ -1,3 +1,4 @@
+import { T, Input } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import Link from "next/link";
 import { MoneyChart, StatusChart, type Day } from "@/lib/charts";
@@ -26,14 +27,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ f
   const tones: Record<string, string> = { "Tushum": green, "Xarajat": red, "Sof foyda": s.revenue - s.expenses < 0 ? red : green, "Bajarilgan": green, "Bekor qilingan": red, "Yozuvlar": "border-indigo-200 bg-indigo-50 text-indigo-700", "Yangi mijozlar": "border-sky-200 bg-sky-50 text-sky-700" };
   const periods = [["Bugun", today, today], ["Kecha", ago(1), ago(1)], ["7 kun", ago(6), today], ["30 kun", ago(29), today], ["Shu oy", `${today.slice(0, 8)}01`, today]];
   return <Shell title="Boshqaruv">
-    <p className="flex flex-wrap gap-3">{periods.map(([n, a, b]) => <Link key={n} href={`/dashboard?from=${a}&to=${b}`}>{n}</Link>)}</p>
-    <form className="flex flex-wrap gap-2"><input className="!w-auto" name="from" type="date" aria-label="Boshlanish" defaultValue={from} />
-      <input className="!w-auto" name="to" type="date" aria-label="Tugash" defaultValue={to} /><Submit className="!w-auto">Ko‘rsatish</Submit></form>
+    <p className="flex flex-wrap gap-3">{periods.map(([n, a, b]) => <Link key={n} href={`/dashboard?from=${a}&to=${b}`}><T>{n}</T></Link>)}</p>
+    <form className="flex flex-wrap gap-2"><Input className="!w-auto" name="from" type="date" aria-label="Boshlanish" defaultValue={from} />
+      <Input className="!w-auto" name="to" type="date" aria-label="Tugash" defaultValue={to} /><Submit className="!w-auto"><T>Ko‘rsatish</T></Submit></form>
     <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">{cards.map(([n, v]) => <div key={n} className={`rounded-2xl border p-4 first:col-span-2 ${tones[String(n)] ?? plain}`}>
-      <dt className="text-sm opacity-70">{n}</dt><dd className="mt-1 text-2xl font-bold">{v}</dd></div>)}</dl>
+      <dt className="text-sm opacity-70"><T>{n}</T></dt><dd className="mt-1 text-2xl font-bold">{v}</dd></div>)}</dl>
     <MoneyChart days={daily.data as Day[]} />
     <StatusChart total={s.total} completed={s.completed} cancelled={s.cancelled} />
-    <h2 className="font-semibold">Eng ko‘p tanlangan xizmatlar</h2>
-    {s.top.length ? <ul>{s.top.map((t) => <li key={t.name}><div className="flex justify-between"><span>{t.name}</span><b>{t.count} ta</b></div><div className="mt-2 h-2 rounded-full bg-indigo-500" style={{ width: `${(t.count / s.top[0].count) * 100}%` }} /></li>)}</ul> : <p>Bu davrda yozuv yo‘q.</p>}
+    <h2 className="font-semibold"><T>Eng ko‘p tanlangan xizmatlar</T></h2>
+    {s.top.length ? <ul>{s.top.map((t) => <li key={t.name}><div className="flex justify-between"><span>{t.name}</span><b>{t.count} ta</b></div><div className="mt-2 h-2 rounded-full bg-indigo-500" style={{ width: `${(t.count / s.top[0].count) * 100}%` }} /></li>)}</ul> : <p><T>Bu davrda yozuv yo‘q.</T></p>}
   </Shell>;
 }
