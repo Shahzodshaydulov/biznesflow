@@ -1,0 +1,44 @@
+import { current } from "@/lib/org";
+import { Shell } from "@/lib/shell";
+import { book, setStatus } from "../schedule";
+
+const names = { pending: "Kutilmoqda", confirmed: "Tasdiqlangan", completed: "Bajarilgan", cancelled: "Bekor qilingan", no_show: "Kelmadi" };
+const next = { pending: [["confirmed", "Tasdiqlash"], ["cancelled", "Bekor qilish"]], confirmed: [["completed", "Bajarildi"], ["no_show", "Kelmadi"], ["cancelled", "Bekor qilish"]], completed: [], cancelled: [], no_show: [] } as const;
+const colors = { pending: "bg-amber-100 text-amber-800", confirmed: "bg-indigo-100 text-indigo-800", completed: "bg-emerald-100 text-emerald-800", cancelled: "bg-red-100 text-red-800", no_show: "bg-slate-200 text-slate-700" };
+const clock = (s: string) => new Date(s).toLocaleTimeString("en-GB", { timeZone: "Asia/Tashkent", hour: "2-digit", minute: "2-digit" });
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ xabar?: string; date?: string }> }) {
+  const p = await searchParams;
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tashkent" });
+  const date = /^\d{4}-\d\d-\d\d$/.test(p.date ?? "") ? p.date! : today;
+  const start = new Date(`${date}T00:00:00+05:00`);
+  const { supabase, org } = await current();
+  const [list, customers, staff, services] = await Promise.all([
+    supabase.from("appointments").select("id,starts_at,ends_at,status,customers(full_name),organization_members(full_name)").eq("organization_id", org)
+      .gte("starts_at", start.toISOString()).lt("starts_at", new Date(start.getTime() + 86400000).toISOString()).order("starts_at"),
+    supabase.from("customers").select("id,name:full_name").eq("organization_id", org).order("full_name").limit(1000),
+    supabase.from("organization_members").select("id,name:full_name").eq("organization_id", org).eq("active", true),
+    supabase.from("services").select("id,name").eq("organization_id", org).eq("active", true),
+  ]);
+  if (list.error || customers.error || staff.error || services.error) throw new Error("Yozuvlarni yuklab bo‘lmadi");
+  const pick = (name: string, label: string, rows: { id: string; name: string }[]) =>
+    <select name={name} aria-label={label} required defaultValue=""><option value="" disabled>{label}</option>{rows.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}</select>;
+  return <Shell title="Yozuvlar" msg={p.xabar}>
+    <form action={book} className="space-y-2">
+      {pick("customer", "Mijozni tanlang", customers.data)}{pick("service", "Xizmatni tanlang", services.data)}{pick("employee", "Xodimni tanlang", staff.data)}
+      <input name="date" type="date" aria-label="Sana" min={today} defaultValue={date} required />
+      <input name="time" type="time" aria-label="Vaqt" required />
+      <button>Yozish</button>
+    </form>
+    <form className="flex gap-2"><input name="date" type="date" aria-label="Kunni tanlash" defaultValue={date} /><button className="!w-auto">Ko‘rsatish</button></form>
+    {!list.data.length && <p>Bu kunda yozuv yo‘q.</p>}
+    <ul className="divide-y divide-slate-200">{list.data.map((a) => {
+      const row = a as unknown as { customers: { full_name: string }; organization_members: { full_name: string } };
+      const status = a.status as keyof typeof names;
+      return <li key={a.id} className="space-y-2 py-3">
+        <p>{clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers.full_name}, usta: {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}>{names[status]}</span></p>
+        <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, date, to)}><button className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}>{label}</button></form>)}</div>
+      </li>;
+    })}</ul>
+  </Shell>;
+}

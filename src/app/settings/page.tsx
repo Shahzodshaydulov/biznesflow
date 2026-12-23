@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { current } from "@/lib/org";
+import { Shell } from "@/lib/shell";
+
+const days = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
+async function save(f: FormData) {
+  "use server";
+  const { supabase, org } = await current();
+  const rows = days.flatMap((_, weekday) => {
+    const opens = String(f.get(`o${weekday}`) ?? ""), closes = String(f.get(`c${weekday}`) ?? "");
+    return opens && closes && closes > opens ? [{ organization_id: org, weekday, opens, closes }] : [];
+  });
+  if (!rows.length) redirect(`/settings?xabar=${encodeURIComponent("Kamida bitta ish kunini kiriting.")}`);
+  const del = await supabase.from("working_hours").delete().eq("organization_id", org).is("member_id", null);
+  const ins = del.error ? del : await supabase.from("working_hours").insert(rows);
+  redirect(`/settings?xabar=${encodeURIComponent(ins.error ? "Saqlab bo‘lmadi." : "Saqlandi.")}`);
+}
+
+export default async function Page({ searchParams }: { searchParams: Promise<{ xabar?: string }> }) {
+  const { xabar } = await searchParams;
+  const { supabase, org } = await current();
+  const [biz, hours] = await Promise.all([
+    supabase.from("organizations").select("slug").eq("id", org).single(),
+    supabase.from("working_hours").select("weekday,opens,closes").eq("organization_id", org).is("member_id", null),
+  ]);
+  if (biz.error || hours.error) throw new Error("Sozlamalarni yuklab bo‘lmadi");
+  return <Shell title="Ish vaqti" msg={xabar}>
+    <p>Mijozlar uchun sahifa: <Link href={`/book/${biz.data.slug}`}>/book/{biz.data.slug}</Link></p>
+    <p>Dam olish kunining maydonlarini bo‘sh qoldiring.</p>
+    <form action={save} className="hours space-y-2">{days.map((d, i) => {
+      const h = hours.data.find((x) => x.weekday === i);
+      return <div key={d} className="flex items-center gap-2"><span className="w-28 shrink-0">{d}</span>
+        <input name={`o${i}`} type="time" aria-label={`${d}, ochilish`} defaultValue={h?.opens.slice(0, 5)} />
+        <input name={`c${i}`} type="time" aria-label={`${d}, yopilish`} defaultValue={h?.closes.slice(0, 5)} /></div>;
+    })}<button>Saqlash</button></form>
+  </Shell>;
+}
