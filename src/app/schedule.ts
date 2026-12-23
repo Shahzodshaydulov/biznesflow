@@ -33,5 +33,15 @@ export async function setStatus(id: string, date: string, status: keyof typeof f
   if (!(status in from) || !z.iso.date().safeParse(date).success) throw new Error("Noto‘g‘ri so‘rov");
   const { supabase, org } = await current();
   const { data, error } = await supabase.from("appointments").update({ status }).eq("id", id).eq("organization_id", org).in("status", from[status]).select("id");
-  msg(`/appointments?date=${date}`, error || !data?.length ? "O‘zgartirib bo‘lmadi." : "Saqlandi.");
+  const ok = !error && !!data?.length;
+  msg(`/appointments?date=${date}${ok && status === "completed" ? `&pay=${id}` : ""}`, ok ? "Saqlandi." : "O‘zgartirib bo‘lmadi.");
+}
+
+export async function payNow(id: string, date: string, f: FormData) {
+  const v = z.object({ amount_uzs: z.coerce.number().int().positive(), method: z.enum(["cash", "card", "online", "other"]) }).safeParse(Object.fromEntries(f));
+  if (!z.guid().safeParse(id).success || !z.iso.date().safeParse(date).success) throw new Error("Noto‘g‘ri so‘rov");
+  if (!v.success) return msg(`/appointments?date=${date}&pay=${id}`, "Summani to‘g‘ri kiriting.");
+  const { supabase, org } = await current();
+  const { error } = await supabase.from("payments").insert({ ...v.data, appointment_id: id, organization_id: org });
+  msg(`/appointments?date=${date}`, !error ? "To‘lov saqlandi." : error.code === "P0001" ? error.message : "Saqlab bo‘lmadi.");
 }

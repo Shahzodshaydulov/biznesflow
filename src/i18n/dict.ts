@@ -173,6 +173,10 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+to‘lovni kiriting|введите оплату
+Keyinroq|Позже
+To‘lovni kiritish|Внести оплату
+Summani to‘g‘ri kiriting.|Введите корректную сумму.
 Yozuv yo‘q.|Записей нет.
 Tanlangan kun|Выбранный день
 Kelayotgan yozuvlar|Предстоящие записи
