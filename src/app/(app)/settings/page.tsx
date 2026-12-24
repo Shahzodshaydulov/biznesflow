@@ -1,3 +1,4 @@
+import { logout } from "@/app/actions";
 import { ProfileFields } from "@/lib/profile";
 import { readProfile } from "@/lib/read-profile";
 import { T, Input } from "@/i18n/client";
@@ -60,5 +61,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     <h2><T>Telegram xabarlari</T></h2>
     <p><T>Botga /start yuboring, keyin @userinfobot bergan ID raqamingizni kiriting. Faqat biznes egasi ulay oladi.</T></p>
     <form action={connect} className="space-y-2"><Input name="chat" inputMode="numeric" placeholder="Telegram ID" aria-label="Telegram ID" required /><Submit><T>Ulash</T></Submit></form>
+    <form action={logout}><Submit className="!w-auto !bg-red-600"><T>Akkauntdan chiqish</T></Submit></form>
   </Shell>;
 }

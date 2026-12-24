@@ -173,6 +173,15 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Akkauntdan chiqish|Выйти из аккаунта
+Jamoaga qo‘shilish|Присоединиться к команде
+Taklifni qabul qilish|Принять приглашение
+Avval ro‘yxatdan o‘ting yoki kiring, keyin shu havolani qayta oching. Biznes yaratish shart emas.|Сначала зарегистрируйтесь или войдите, затем снова откройте ссылку. Создавать бизнес не нужно.
+Taklif havolasi|Ссылка-приглашение
+Havolani xodimga yuboring (3 kun amal qiladi):|Отправьте ссылку сотруднику (действует 3 дня):
+Taklif yaratilmadi. Buni faqat biznes egasi qila oladi.|Приглашение не создано. Это может только владелец.
+Taklif eskirgan yoki ishlatilgan|Приглашение устарело или уже использовано
+Bu akkaunt allaqachon biznesga bog‘langan|Этот аккаунт уже привязан к бизнесу
 to‘lovni kiriting|введите оплату
 Keyinroq|Позже
 To‘lovni kiritish|Внести оплату

@@ -50,7 +50,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       const row = a as unknown as { customers: { full_name: string }; organization_members: { full_name: string } };
       const status = a.status as keyof typeof names;
       return <li key={a.id} className="space-y-2 py-3">
-        <p><b>{new Date(a.starts_at).toLocaleDateString("en-GB", { timeZone: "Asia/Tashkent" })}</b> {clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers.full_name}, <T>usta:</T> {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}><T>{names[status]}</T></span></p>
+        <p><b>{new Date(a.starts_at).toLocaleDateString("en-GB", { timeZone: "Asia/Tashkent" })}</b> {clock(a.starts_at)}–{clock(a.ends_at)}, {row.customers?.full_name ?? "—"}, <T>usta:</T> {row.organization_members.full_name} <span className={`ml-2 inline-block rounded-full px-3 py-0.5 text-sm font-medium ${colors[status]}`}><T>{names[status]}</T></span></p>
         {status === "completed" && left(a) > 0 && <p><Link href={`/appointments?date=${date}&pay=${a.id}`}><T>To‘lovni kiritish</T></Link></p>}
         <div className="flex gap-2">{next[status].map(([to, label]) => <form key={to} action={setStatus.bind(null, a.id, new Date(a.starts_at).toLocaleDateString("en-CA", { timeZone: "Asia/Tashkent" }), to)}><Submit className={to === "cancelled" || to === "no_show" ? "!bg-red-600" : to === "completed" ? "!bg-emerald-600" : ""}><T>{label}</T></Submit></form>)}</div>
       </li>;
