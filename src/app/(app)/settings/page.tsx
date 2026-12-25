@@ -61,6 +61,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     <h2><T>Telegram xabarlari</T></h2>
     <p><T>Botga /start yuboring, keyin @userinfobot bergan ID raqamingizni kiriting. Faqat biznes egasi ulay oladi.</T></p>
     <form action={connect} className="space-y-2"><Input name="chat" inputMode="numeric" placeholder="Telegram ID" aria-label="Telegram ID" required /><Submit><T>Ulash</T></Submit></form>
+    <p className="flex gap-4"><a href="/backup"><T>Zaxira nusxani yuklab olish</T></a><a href="/privacy"><T>Maxfiylik siyosati</T></a></p>
     <form action={logout}><Submit className="!w-auto !bg-red-600"><T>Akkauntdan chiqish</T></Submit></form>
   </Shell>;
 }

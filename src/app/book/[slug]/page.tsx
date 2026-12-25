@@ -1,3 +1,4 @@
+import { Consent } from "@/lib/consent";
 import { T, Input, Select, Option } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import { notFound, redirect } from "next/navigation";
@@ -38,7 +39,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
         <Select name="time" aria-label="Vaqt" required>{(slots.data as string[]).map((t) => <Option key={t}>{t}</Option>)}</Select>
         <Input name="name" placeholder="Ismingiz" aria-label="Ismingiz" required />
         <Input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" required />
-        <Submit><T>Yozilishni tasdiqlash</T></Submit>
+        <Consent /><Submit><T>Yozilishni tasdiqlash</T></Submit>
       </form>)}
   </main>;
 }

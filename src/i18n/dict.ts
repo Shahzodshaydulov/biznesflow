@@ -173,6 +173,21 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Parolni tiklash|Восстановление пароля
+Parolni unutdingizmi?|Забыли пароль?
+Havola yuborish|Отправить ссылку
+Havolani shu brauzerda oching.|Откройте ссылку в этом же браузере.
+Yangi parol|Новый пароль
+Xat yuborilmadi. Birozdan keyin urinib ko‘ring.|Письмо не отправлено. Попробуйте позже.
+Akkaunt mavjud bo‘lsa, emailga havola yuborildi.|Если аккаунт есть, ссылка отправлена на почту.
+Parol saqlanmadi. Kamida 8 belgili yangi parol kiriting.|Пароль не сохранён. Введите новый пароль от 8 символов.
+Ma’lumotlarim qayta ishlanishiga roziman.|Согласен на обработку моих данных.
+Maxfiylik siyosati|Политика конфиденциальности
+Zaxira nusxani yuklab olish|Скачать резервную копию
+Vaqtini ko‘chirish|Перенести
+Sana va vaqtni kiriting.|Укажите дату и время.
+To‘lov o‘chirildi.|Оплата удалена.
+O‘chirib bo‘lmadi. Buni faqat biznes egasi qila oladi.|Удалить может только владелец.
 Akkauntdan chiqish|Выйти из аккаунта
 Jamoaga qo‘shilish|Присоединиться к команде
 Taklifni qabul qilish|Принять приглашение

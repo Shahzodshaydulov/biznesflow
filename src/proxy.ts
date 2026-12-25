@@ -17,4 +17,4 @@ export async function proxy(req: NextRequest) {
   if (!data?.claims) return NextResponse.redirect(new URL("/login", req.url));
   return res;
 }
-export const config = { matcher: ["/dashboard/:path*", "/onboarding", "/services", "/customers", "/employees", "/appointments", "/settings", "/finance/:path*", "/branches", "/staff-report", "/customer-report", "/loyalty", "/assistant"] };
+export const config = { matcher: ["/dashboard/:path*", "/onboarding", "/services", "/customers", "/employees", "/appointments", "/settings", "/finance/:path*", "/branches", "/staff-report", "/customer-report", "/loyalty", "/assistant", "/backup"] };

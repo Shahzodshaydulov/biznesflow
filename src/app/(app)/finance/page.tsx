@@ -26,6 +26,13 @@ async function spend(f: FormData) {
   done(error ? "Saqlab bo‘lmadi. Xarajatni faqat egasi yoki menejer qo‘shadi." : "Xarajat saqlandi.");
 }
 
+async function voidPayment(id: string) {
+  "use server";
+  const { supabase, org } = await current();
+  const { data, error } = await supabase.from("payments").delete().eq("id", id).eq("organization_id", org).select("id");
+  done(error || !data?.length ? "O‘chirib bo‘lmadi. Buni faqat biznes egasi qila oladi." : "To‘lov o‘chirildi.");
+}
+
 export default async function Page({ searchParams }: { searchParams: Promise<{ xabar?: string }> }) {
   const { xabar } = await searchParams;
   const { supabase, org } = await current();
@@ -58,7 +65,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     </form>
     <p><a href="/finance/export"><T>To‘lovlarni CSV faylga yuklab olish</T></a></p>
     <h2 className="font-semibold"><T>Oxirgi to‘lovlar</T></h2>
-    {payments.data.length ? <ul>{payments.data.map((p) => <li key={p.id}>{day(p.paid_at)}: <b className="text-emerald-700">+<T>{money(p.amount_uzs)}</T></b></li>)}</ul> : <p><T>Hali to‘lov yo‘q.</T></p>}
+    {payments.data.length ? <ul>{payments.data.map((p) => <li key={p.id}>{day(p.paid_at)}: <b className="text-emerald-700">+<T>{money(p.amount_uzs)}</T></b> <details className="inline-block"><summary><T>Bekor qilish</T></summary><form action={voidPayment.bind(null, p.id)}><Submit><T>Ha, o‘chirilsin</T></Submit></form></details></li>)}</ul> : <p><T>Hali to‘lov yo‘q.</T></p>}
     <h2 className="font-semibold"><T>Oxirgi xarajatlar</T></h2>
     {expenses.data.length ? <ul>{expenses.data.map((e) => <li key={e.id}>{e.spent_on}: {e.title} <b className="text-red-700">−<T>{money(e.amount_uzs)}</T></b></li>)}</ul> : <p><T>Hali xarajat yo‘q.</T></p>}
   </Shell>;
