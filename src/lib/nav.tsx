@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { T } from "@/i18n/client";
 
 const groups = [
@@ -16,9 +17,12 @@ const has = (items: readonly (readonly [string, string])[], path: string) => ite
 
 export function Nav() {
   const path = usePathname();
-  return <nav className="flex gap-1 overflow-x-auto lg:flex-col">{groups.map(([name, items]) =>
+  const [openAt, setOpenAt] = useState<string | null>(null);
+  const open = openAt === path; // boshqa sahifaga o‘tilganda menyu yopiladi
+  return <><button type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpenAt(open ? null : path)} className="ml-auto mr-24 !w-auto !bg-white/15 text-xl lg:hidden">{open ? "✕" : "☰"}</button>
+  <nav onClick={() => setOpenAt(null)} className={`${open ? "flex" : "hidden"} w-full flex-col gap-1 lg:flex`}>{groups.map(([name, items]) =>
     <Link key={name} href={items[0][0]} aria-current={has(items, path) ? "page" : undefined}
-      className={`whitespace-nowrap rounded-lg px-3 py-2 ${has(items, path) ? "!text-white bg-indigo-500" : "!text-indigo-100 hover:bg-white/10"}`}><T>{name}</T></Link>)}</nav>;
+      className={`whitespace-nowrap rounded-lg px-3 py-2 ${has(items, path) ? "!text-white bg-indigo-500" : "!text-indigo-100 hover:bg-white/10"}`}><T>{name}</T></Link>)}</nav></>;
 }
 export function Tabs() {
   const path = usePathname();

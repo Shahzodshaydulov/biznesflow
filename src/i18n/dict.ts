@@ -173,6 +173,14 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Yangi yozuv|Новая запись
+oldingi davrga nisbatan|к прошлому периоду
+Bugungi yozuvlar|Записи на сегодня
+Bugunga kutilayotgan yozuv yo‘q.|На сегодня записей не ожидается.
+Bu oy tushumim qancha?|Какая выручка в этом месяце?
+Qaysi xizmat ko‘proq tanlanyapti?|Какую услугу выбирают чаще?
+Daromadni qanday oshiraman?|Как увеличить доход?
+Qaysi xodim eng yaxshi ishlayapti?|Кто из сотрудников работает лучше?
 Parolni tiklash|Восстановление пароля
 Parolni unutdingizmi?|Забыли пароль?
 Havola yuborish|Отправить ссылку

@@ -37,12 +37,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       <Submit><T>To‘lovni saqlash</T></Submit>
       <Link href={`/appointments?date=${date}`} className="self-center"><T>Keyinroq</T></Link>
     </form>}
+    <details className="add"><summary>+ <T>Yangi yozuv</T></summary>
     <form action={book} className="space-y-2">
       {pick("customer", "Mijozni tanlang", customers.data)}{pick("service", "Xizmatni tanlang", services.data)}{pick("employee", "Xodimni tanlang", staff.data)}
       <Input name="date" type="date" aria-label="Sana" min={today} defaultValue={date} required />
       <Input name="time" type="time" aria-label="Vaqt" required />
       <Submit><T>Yozish</T></Submit>
-    </form>
+    </form></details>
     <form className="flex gap-2"><Input name="date" type="date" aria-label="Kunni tanlash" defaultValue={date} /><Submit className="!w-auto"><T>Ko‘rsatish</T></Submit></form>
     <h2><T>{p.date ? "Tanlangan kun" : "Kelayotgan yozuvlar"}</T></h2>
     {!list.data.length && <p><T>Yozuv yo‘q.</T></p>}
