@@ -1,4 +1,7 @@
 import "./globals.css";
+import { Onest } from "next/font/google";
+
+const onest = Onest({ subsets: ["latin", "latin-ext", "cyrillic"], display: "swap" });
 import { cookies } from "next/headers";
 import { LangProvider } from "@/i18n/client";
 export const metadata = {
@@ -7,5 +10,5 @@ export const metadata = {
 };
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const lang = (await cookies()).get("lang")?.value === "ru" ? "ru" : "uz";
-  return <html lang={lang} translate="no"><head><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" /></head><body><LangProvider lang={lang}>{children}</LangProvider></body></html>;
+  return <html lang={lang} translate="no"><body className={onest.className}><LangProvider lang={lang}>{children}</LangProvider></body></html>;
 }
