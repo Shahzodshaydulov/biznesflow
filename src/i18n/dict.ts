@@ -173,6 +173,12 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Parol kamida 8 belgi bo‘lsin.|Пароль должен быть от 8 символов.
+Havola eskirgan. Botda /parol orqali yangisini oling.|Ссылка устарела. Получите новую в боте командой /parol.
+Parol o‘zgartirildi. Endi kiring.|Пароль изменён. Теперь войдите.
+✓ Saytga qo‘shilgan|✓ Присоединился к сайту
+Hali qo‘shilmagan|Ещё не присоединился
+Davom etish uchun ro‘yxatdan o‘ting yoki kiring. Biznes yaratish shart emas.|Зарегистрируйтесь или войдите, чтобы продолжить. Создавать бизнес не нужно.
 Login (masalan: ali_salon)|Логин (например: ali_salon)
 Login|Логин
 Parol (kamida 8 belgi)|Пароль (от 8 символов)

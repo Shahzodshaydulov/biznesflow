@@ -33,6 +33,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     </form></details>
     <ul className="divide-y divide-slate-200">{data.map((m) => <li key={m.id} className="flex items-center gap-3 py-3">
       <span className="flex-1">{m.full_name}, <T>{roles[m.role]}</T> <span className={`ml-2 rounded-full px-3 py-0.5 text-sm ${m.active ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}`}>{m.active ? "Faol" : "Nofaol"}</span></span>
+      {m.role !== "owner" && <span className={`rounded-full px-3 py-0.5 text-sm ${m.user_id ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}><T>{m.user_id ? "✓ Saytga qo‘shilgan" : "Hali qo‘shilmagan"}</T></span>}
       {m.role !== "owner" && m.active && !m.user_id && <form action={invite.bind(null, m.id)}><Submit><T>Taklif havolasi</T></Submit></form>}
       {m.role !== "owner" && <form action={setActive.bind(null, m.id, !m.active)}><Submit>{m.active ? "Nofaol qilish" : "Faollashtirish"}</Submit></form>}
     </li>)}</ul>

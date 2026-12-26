@@ -10,5 +10,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
       <Input name="login" placeholder="Login" aria-label="Login" autoCapitalize="none" autoComplete="username" required />
       <Input name="password" type="password" placeholder="Parol" aria-label="Parol" autoComplete="current-password" required />
       <Submit><T>Kirish</T></Submit></form>
+    <a href="https://t.me/biznesflowbot?start=parol" target="_blank" rel="noreferrer"><T>Parolni unutdingizmi?</T></a>
     <Link href="/register"><T>Akkaunt yaratish</T></Link></main>;
 }

@@ -1,11 +1,18 @@
 "use server";
 import { redirect } from "next/navigation";
+import { cookies } from "next/headers";
 import { z } from "zod";
 import { db } from "@/lib/supabase";
 import { uzPhone, loginEmail } from "@/lib/phone";
 import { readProfile } from "@/lib/read-profile";
 
 const fail = (path: string, msg: string): never => redirect(`${path}?xabar=${encodeURIComponent(msg)}`);
+
+async function resumeInvite() {
+  const store = await cookies();
+  const token = store.get("invite")?.value;
+  if (token && /^[0-9a-f-]{36}$/.test(token)) { store.delete("invite"); redirect(`/join/${token}`); }
+}
 
 export async function register(f: FormData) {
   const name = String(f.get("name") ?? "").trim(), password = String(f.get("password") ?? "");
@@ -16,6 +23,7 @@ export async function register(f: FormData) {
   const { data, error } = await (await db()).auth.signUp({ email, password, options: { data: { full_name: name, phone } } });
   if (error) return fail("/register", error.code === "user_already_exists" ? "Bu login band. Boshqasini tanlang." : "Ro‘yxatdan o‘tib bo‘lmadi. Keyinroq qayta urinib ko‘ring.");
   if (!data.session) return fail("/register", "Ro‘yxatdan o‘tib bo‘lmadi. Keyinroq qayta urinib ko‘ring.");
+  await resumeInvite();
   redirect("/onboarding");
 }
 
@@ -23,6 +31,7 @@ export async function login(f: FormData) {
   const email = loginEmail(String(f.get("login") ?? "")), password = String(f.get("password") ?? "");
   const { error } = email && password ? await (await db()).auth.signInWithPassword({ email, password }) : { error: true };
   if (error) return fail("/login", "Login yoki parol noto‘g‘ri.");
+  await resumeInvite();
   redirect("/dashboard");
 }
 
