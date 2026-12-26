@@ -1,3 +1,4 @@
+import { PhoneInput } from "@/lib/phone-input";
 import { T, Input } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
 import Link from "next/link";
@@ -21,7 +22,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ x
     <details className="add" key={item?.id ?? "new"} open={!!item}><summary>+ <T>Mijoz qo‘shish</T></summary>
     <form key={item?.id ?? "new"} action={save.bind(null, "customers", item?.id ?? null)} className="space-y-2">
       <Input name="full_name" placeholder="Ism va familiya" aria-label="Ism" defaultValue={item?.full_name} required />
-      <Input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" defaultValue={item?.phone} required />
+      <PhoneInput defaultValue={item?.phone} />
       <Input name="notes" placeholder="Izoh" aria-label="Izoh" defaultValue={item?.notes ?? ""} />
       <Submit><T>{item ? "O‘zgarishni saqlash" : "Mijoz qo‘shish"}</T></Submit>
     </form></details>

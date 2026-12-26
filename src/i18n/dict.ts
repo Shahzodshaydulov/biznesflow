@@ -173,6 +173,15 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Login (masalan: ali_salon)|Логин (например: ali_salon)
+Login|Логин
+Parol (kamida 8 belgi)|Пароль (от 8 символов)
+Ism va kamida 8 belgili parol kiriting.|Введите имя и пароль от 8 символов.
+Login 3–20 belgi: lotin harflari, raqam yoki pastki chiziq.|Логин 3–20 символов: латиница, цифры или подчёркивание.
+Telefon raqamning 9 ta raqamini kiriting.|Введите 9 цифр номера телефона.
+Bu login band. Boshqasini tanlang.|Этот логин занят. Выберите другой.
+Login yoki parol noto‘g‘ri.|Неверный логин или пароль.
+Ism va telefonning 9 ta raqamini kiriting.|Введите имя и 9 цифр телефона.
 Yangi yozuv|Новая запись
 oldingi davrga nisbatan|к прошлому периоду
 Bugungi yozuvlar|Записи на сегодня

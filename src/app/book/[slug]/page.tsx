@@ -1,3 +1,5 @@
+import { PhoneInput } from "@/lib/phone-input";
+import { uzPhone } from "@/lib/phone";
 import { Consent } from "@/lib/consent";
 import { T, Input, Select, Option } from "@/i18n/client";
 import { Submit } from "@/lib/submit";
@@ -20,7 +22,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
   async function book(f: FormData) {
     "use server";
     const { error } = await (await db()).rpc("public_book", { ...args!, p_time: String(f.get("time")),
-      p_name: String(f.get("name")), p_phone: String(f.get("phone")).replace(/[^\d+]/g, "") });
+      p_name: String(f.get("name")), p_phone: uzPhone(String(f.get("phone"))) });
     const message = !error ? "Yozildingiz. Biznes siz bilan bog‘lanishi mumkin." : error.code === "P0001" ? error.message : "Yozib bo‘lmadi. Qayta urinib ko‘ring.";
     redirect(`/book/${encodeURIComponent(slug)}?xabar=${encodeURIComponent(message)}`);
   }
@@ -38,7 +40,7 @@ export default async function Page({ params, searchParams }: { params: Promise<{
       <form action={book} className="space-y-3">
         <Select name="time" aria-label="Vaqt" required>{(slots.data as string[]).map((t) => <Option key={t}>{t}</Option>)}</Select>
         <Input name="name" placeholder="Ismingiz" aria-label="Ismingiz" required />
-        <Input name="phone" type="tel" placeholder="+998901234567" aria-label="Telefon" required />
+        <PhoneInput />
         <Consent /><Submit><T>Yozilishni tasdiqlash</T></Submit>
       </form>)}
   </main>;

@@ -1,31 +1,28 @@
 "use server";
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
 import { z } from "zod";
 import { db } from "@/lib/supabase";
+import { uzPhone, loginEmail } from "@/lib/phone";
 import { readProfile } from "@/lib/read-profile";
 
-const creds = z.object({ email: z.email(), password: z.string().min(8) });
 const fail = (path: string, msg: string): never => redirect(`${path}?xabar=${encodeURIComponent(msg)}`);
 
 export async function register(f: FormData) {
-  const v = creds.extend({ name: z.string().trim().min(2) }).safeParse(Object.fromEntries(f));
-  if (!v.success) return fail("/register", "Ism, email va kamida 8 belgili parol kiriting.");
-  const origin = (await headers()).get("origin");
-  const { data, error } = await (await db()).auth.signUp({
-    email: v.data.email, password: v.data.password,
-    options: { data: { full_name: v.data.name }, emailRedirectTo: `${origin}/auth/callback` },
-  });
-  if (error) return fail("/register", "Ro‘yxatdan o‘tib bo‘lmadi. Keyinroq qayta urinib ko‘ring.");
-  if (data.session) redirect("/onboarding");
-  fail("/login", "Emailingizga yuborilgan havolani oching.");
+  const name = String(f.get("name") ?? "").trim(), password = String(f.get("password") ?? "");
+  const email = loginEmail(String(f.get("login") ?? "")), phone = uzPhone(String(f.get("phone") ?? ""));
+  if (name.length < 2 || password.length < 8) return fail("/register", "Ism va kamida 8 belgili parol kiriting.");
+  if (!email || String(f.get("login")).includes("@")) return fail("/register", "Login 3–20 belgi: lotin harflari, raqam yoki pastki chiziq.");
+  if (!phone) return fail("/register", "Telefon raqamning 9 ta raqamini kiriting.");
+  const { data, error } = await (await db()).auth.signUp({ email, password, options: { data: { full_name: name, phone } } });
+  if (error) return fail("/register", error.code === "user_already_exists" ? "Bu login band. Boshqasini tanlang." : "Ro‘yxatdan o‘tib bo‘lmadi. Keyinroq qayta urinib ko‘ring.");
+  if (!data.session) return fail("/register", "Ro‘yxatdan o‘tib bo‘lmadi. Keyinroq qayta urinib ko‘ring.");
+  redirect("/onboarding");
 }
 
 export async function login(f: FormData) {
-  const v = creds.safeParse(Object.fromEntries(f));
-  if (!v.success) return fail("/login", "Email yoki parol noto‘g‘ri.");
-  const { error } = await (await db()).auth.signInWithPassword(v.data);
-  if (error) return fail("/login", "Kirib bo‘lmadi. Email, parol va email tasdig‘ini tekshiring.");
+  const email = loginEmail(String(f.get("login") ?? "")), password = String(f.get("password") ?? "");
+  const { error } = email && password ? await (await db()).auth.signInWithPassword({ email, password }) : { error: true };
+  if (error) return fail("/login", "Login yoki parol noto‘g‘ri.");
   redirect("/dashboard");
 }
 
