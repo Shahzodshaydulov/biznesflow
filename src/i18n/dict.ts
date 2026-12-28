@@ -173,6 +173,16 @@ ta xizmat|услуг
 tashrif|визитов
 usta:|мастер:
 qoldiq|остаток
+Tushum, xarajat, foyda va bugungi yozuvlar shu yerda.|Здесь выручка, расходы, прибыль и записи на сегодня.
+Avval xizmatlaringizni narxi va davomiyligi bilan qo‘shing.|Сначала добавьте услуги с ценой и длительностью.
+Xodim qo‘shing va taklif havolasini yuboring.|Добавьте сотрудника и отправьте приглашение.
+Ish vaqti, hudud va Telegramni shu yerda sozlang.|Настройте часы работы, регион и Telegram.
+Mijozni yozing, tasdiqlang va to‘lovni kiriting.|Записывайте клиента, подтверждайте и вносите оплату.
+Mijozlar ro‘yxati, tahlili va chegirmalar.|Список клиентов, аналитика и скидки.
+Biznesingiz haqida savol bering.|Задайте вопрос о вашем бизнесе.
+Tushundim|Понятно
+O‘tkazib yuborish|Пропустить
+Tanishtiruvni qayta ko‘rish|Показать обучение снова
 Parol kamida 8 belgi bo‘lsin.|Пароль должен быть от 8 символов.
 Havola eskirgan. Botda /parol orqali yangisini oling.|Ссылка устарела. Получите новую в боте командой /parol.
 Parol o‘zgartirildi. Endi kiring.|Пароль изменён. Теперь войдите.

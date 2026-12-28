@@ -1,3 +1,4 @@
+import { Tour } from "@/lib/tour";
 import { Nav, Tabs } from "@/lib/nav";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -6,6 +7,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <p className="flex items-center gap-2 px-2 text-xl font-bold text-white"><img src="/icon.svg" alt="" className="h-8 w-8" />BiznesFlow</p>
       <Nav />
     </aside>
-    <main className="plain content w-full min-w-0 mx-auto max-w-7xl space-y-5 p-4 sm:p-8 lg:pt-12"><Tabs />{children}</main>
+    <main className="plain content w-full min-w-0 mx-auto max-w-7xl space-y-5 p-4 sm:p-8 lg:pt-12"><Tabs />{children}<Tour /></main>
   </div>;
 }
